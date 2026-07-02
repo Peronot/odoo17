@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_read_school_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.read.school.tree</field>
+        <field name="model">odoo.orm.read.school</field>
+        <field name="arch" type="xml">
+            <tree string="Read Schools">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_read_school_form" model="ir.ui.view">
+        <field name="name">odoo.orm.read.school.form</field>
+        <field name="model">odoo.orm.read.school</field>
+        <field name="arch" type="xml">
+            <form string="Read School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_read_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.read.lesson.tree</field>
+        <field name="model">odoo.orm.read.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Read Method">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="email"/>
+                <field name="school_id"/>
+                <field name="active_student"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_read_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.read.lesson.form</field>
+        <field name="model">odoo.orm.read.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Read Method">
+                <header>
+                    <button name="action_create_sample_records"
+                            type="object"
+                            string="Create Samples"
+                            class="btn-secondary"/>
+                    <button name="action_read_current_record"
+                            type="object"
+                            string="Read Current"
+                            class="btn-primary"/>
+                    <button name="action_search_and_read_all_fields"
+                            type="object"
+                            string="Search + Read All"
+                            class="btn-primary"/>
+                    <button name="action_read_specific_fields"
+                            type="object"
+                            string="Read Fields"
+                            class="btn-secondary"/>
+                    <button name="action_read_many2one_default"
+                            type="object"
+                            string="Many2one Default"
+                            class="btn-secondary"/>
+                    <button name="action_read_many2one_load_none"
+                            type="object"
+                            string="Many2one Load None"
+                            class="btn-secondary"/>
+                    <button name="action_empty_recordset_read"
+                            type="object"
+                            string="Empty Read"
+                            class="btn-secondary"/>
+                    <button name="action_compare_search_and_read"
+                            type="object"
+                            string="Search vs Read"
+                            class="btn-secondary"/>
+                    <button name="action_api_export_example"
+                            type="object"
+                            string="API Export"
+                            class="btn-success"/>
+                </header>
+                <sheet>
+                    <group string="Read Method Example">
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                        <field name="amount"/>
+                        <field name="school_id"/>
+                        <field name="active_student"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan read() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_read_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.read.lesson.search</field>
+        <field name="model">odoo.orm.read.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Read Method">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="school_id"/>
+                <filter name="active_student" string="Active Students" domain="[('active_student', '=', True)]"/>
+                <filter name="has_school" string="Has School" domain="[('school_id', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_read_lesson" model="ir.actions.act_window">
+        <field name="name">Read Method</field>
+        <field name="res_model">odoo.orm.read.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_read_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create records, then test Odoo ORM read().
+            </p>
+        </field>
+    </record>
+
+    <record id="action_read_school" model="ir.actions.act_window">
+        <field name="name">Read Schools</field>
+        <field name="res_model">odoo.orm.read.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_read_lesson"
+        name="Read Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_read_lesson"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_read_school"
+        name="Read Schools"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_read_school"
+        sequence="31"/>
+
+</odoo>

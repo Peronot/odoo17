@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_odoo_method_sorted_school,odoo.method.sorted.school,model_odoo_method_sorted_school,base.group_user,1,1,1,1
+access_odoo_method_sorted_student,odoo.method.sorted.student,model_odoo_method_sorted_student,base.group_user,1,1,1,1
+access_odoo_method_sorted_lesson,odoo.method.sorted.lesson,model_odoo_method_sorted_lesson,base.group_user,1,1,1,1
+access_odoo_method_grouped_school,odoo.method.grouped.school,model_odoo_method_grouped_school,base.group_user,1,1,1,1
+access_odoo_method_grouped_student,odoo.method.grouped.student,model_odoo_method_grouped_student,base.group_user,1,1,1,1
+access_odoo_method_grouped_lesson,odoo.method.grouped.lesson,model_odoo_method_grouped_lesson,base.group_user,1,1,1,1
+access_odoo_method_fields_get_school,odoo.method.fields.get.school,model_odoo_method_fields_get_school,base.group_user,1,1,1,1
+access_odoo_method_fields_get_hobby,odoo.method.fields.get.hobby,model_odoo_method_fields_get_hobby,base.group_user,1,1,1,1
+access_odoo_method_fields_get_student,odoo.method.fields.get.student,model_odoo_method_fields_get_student,base.group_user,1,1,1,1
+access_odoo_method_fields_get_lesson,odoo.method.fields.get.lesson,model_odoo_method_fields_get_lesson,base.group_user,1,1,1,1
+access_odoo_method_get_metadata_student,odoo.method.get.metadata.student,model_odoo_method_get_metadata_student,base.group_user,1,1,1,1
+access_odoo_method_get_metadata_lesson,odoo.method.get.metadata.lesson,model_odoo_method_get_metadata_lesson,base.group_user,1,1,1,1
+access_odoo_method_migration_lesson,odoo.method.migration.lesson,model_odoo_method_migration_lesson,base.group_user,1,1,1,1
+access_odoo_method_search_fetch_school,odoo.method.search.fetch.school,model_odoo_method_search_fetch_school,base.group_user,1,1,1,1
+access_odoo_method_search_fetch_lesson,odoo.method.search.fetch.lesson,model_odoo_method_search_fetch_lesson,base.group_user,1,1,1,1

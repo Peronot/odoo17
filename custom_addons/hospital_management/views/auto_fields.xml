@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_auto_field_demo_tree" model="ir.ui.view">
+        <field name="name">hospital.auto.field.demo.tree</field>
+        <field name="model">hospital.auto.field.demo</field>
+        <field name="arch" type="xml">
+            <tree string="Auto Created Fields">
+                <field name="id"/>
+                <field name="display_name"/>
+                <field name="create_uid"/>
+                <field name="create_date"/>
+                <field name="write_uid"/>
+                <field name="write_date"/>
+                <field name="update_counter"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_auto_field_demo_form" model="ir.ui.view">
+        <field name="name">hospital.auto.field.demo.form</field>
+        <field name="model">hospital.auto.field.demo</field>
+        <field name="arch" type="xml">
+            <form string="Auto Created Fields">
+                <header>
+                    <button name="action_update_write_fields"
+                            string="Update Write Fields"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="Custom Fields">
+                        <field name="name"/>
+                        <field name="update_counter" readonly="1"/>
+                    </group>
+                    <group string="Auto Created Fields">
+                        <field name="id" readonly="1"/>
+                        <field name="display_name" readonly="1"/>
+                        <field name="create_uid" readonly="1"/>
+                        <field name="create_date" readonly="1"/>
+                        <field name="write_uid" readonly="1"/>
+                        <field name="write_date" readonly="1"/>
+                    </group>
+                    <group string="Virtual vs Physical Computed Fields">
+                        <field name="virtual_summary" readonly="1"/>
+                        <field name="stored_summary" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_auto_field_demo" model="ir.actions.act_window">
+        <field name="name">Auto Fields</field>
+        <field name="res_model">hospital.auto.field.demo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_auto_field_demo"
+              name="Auto Fields"
+              parent="menu_hospital_root"
+              action="action_hospital_auto_field_demo"
+              sequence="20"/>
+</odoo>

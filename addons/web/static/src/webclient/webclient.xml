@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web.WebClient">
+        <t t-if="!state.fullscreen">
+            <NavBar/>
+        </t>
+        <t t-if="!state.home">
+            <ActionContainer/>
+        </t>
+        <t t-if="state.home">
+            <HomeMenu/>
+        </t>
+        <MainComponentsContainer/>
+    </t>
+
+</templates>

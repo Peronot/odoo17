@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_filtered_school_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.filtered.school.tree</field>
+        <field name="model">odoo.orm.filtered.school</field>
+        <field name="arch" type="xml">
+            <tree string="Filtered Schools">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_filtered_school_form" model="ir.ui.view">
+        <field name="name">odoo.orm.filtered.school.form</field>
+        <field name="model">odoo.orm.filtered.school</field>
+        <field name="arch" type="xml">
+            <form string="Filtered School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_filtered_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.filtered.lesson.tree</field>
+        <field name="model">odoo.orm.filtered.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Filtered Method">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="school_id"/>
+                <field name="active_student"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_filtered_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.filtered.lesson.form</field>
+        <field name="model">odoo.orm.filtered.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Filtered Method">
+                <header>
+                    <button name="action_create_sample_records"
+                            type="object"
+                            string="Create Samples"
+                            class="btn-secondary"/>
+                    <button name="action_filter_male_students"
+                            type="object"
+                            string="Male Students"
+                            class="btn-primary"/>
+                    <button name="action_filter_adult_students"
+                            type="object"
+                            string="Adult Students"
+                            class="btn-primary"/>
+                    <button name="action_filter_name_contains_ddd"
+                            type="object"
+                            string="Name Contains DDD"
+                            class="btn-secondary"/>
+                    <button name="action_filter_multiple_conditions"
+                            type="object"
+                            string="Multiple Conditions"
+                            class="btn-secondary"/>
+                    <button name="action_filter_many2one_school"
+                            type="object"
+                            string="Many2one School"
+                            class="btn-secondary"/>
+                    <button name="action_filter_active_students"
+                            type="object"
+                            string="Active Students"
+                            class="btn-secondary"/>
+                    <button name="action_filter_confirmed_students"
+                            type="object"
+                            string="Confirmed Students"
+                            class="btn-secondary"/>
+                    <button name="action_compare_search_and_filtered"
+                            type="object"
+                            string="Search vs Filtered"
+                            class="btn-success"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group string="Filtered Example">
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="school_id"/>
+                        <field name="active_student"/>
+                        <field name="state"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan filtered() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_filtered_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.filtered.lesson.search</field>
+        <field name="model">odoo.orm.filtered.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Filtered Method">
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="school_id"/>
+                <field name="state"/>
+                <filter name="male" string="Male" domain="[('gender', '=', 'male')]"/>
+                <filter name="female" string="Female" domain="[('gender', '=', 'female')]"/>
+                <filter name="active_student" string="Active" domain="[('active_student', '=', True)]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_filtered_lesson" model="ir.actions.act_window">
+        <field name="name">Filtered Method</field>
+        <field name="res_model">odoo.orm.filtered.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_filtered_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create records, then test Odoo ORM filtered().
+            </p>
+        </field>
+    </record>
+
+    <record id="action_filtered_school" model="ir.actions.act_window">
+        <field name="name">Filtered Schools</field>
+        <field name="res_model">odoo.orm.filtered.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_filtered_lesson"
+        name="Filtered Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_filtered_lesson"
+        sequence="110"/>
+
+    <menuitem
+        id="menu_filtered_school"
+        name="Filtered Schools"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_filtered_school"
+        sequence="111"/>
+
+</odoo>

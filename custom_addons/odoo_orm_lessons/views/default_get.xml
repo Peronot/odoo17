@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_default_get_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.default.get.lesson.tree</field>
+        <field name="model">odoo.orm.default.get.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Default Get Method">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="joining_date"/>
+                <field name="currency_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_default_get_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.default.get.lesson.form</field>
+        <field name="model">odoo.orm.default.get.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Default Get Method">
+                <header>
+                    <button name="action_show_current_defaults"
+                            type="object"
+                            string="Show default_get()"
+                            class="btn-primary"/>
+                    <button name="action_open_context_default_form"
+                            type="object"
+                            string="Open Context Defaults"
+                            class="btn-secondary"/>
+                    <button name="action_compare_field_default_and_default_get"
+                            type="object"
+                            string="Field Default vs default_get"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group string="Default Get Example">
+                        <field name="name"/>
+                        <field name="amount"/>
+                        <field name="joining_date"/>
+                        <field name="currency_id"/>
+                        <field name="user_id"/>
+                        <field name="state"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan default_get() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_default_get_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.default.get.lesson.search</field>
+        <field name="model">odoo.orm.default.get.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Default Get Method">
+                <field name="name"/>
+                <field name="currency_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_default_get_lesson" model="ir.actions.act_window">
+        <field name="name">Default Get Method</field>
+        <field name="res_model">odoo.orm.default.get.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_default_get_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new record to see default_get() values on the form.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_default_get_lesson_context" model="ir.actions.act_window">
+        <field name="name">Default Get Context Example</field>
+        <field name="res_model">odoo.orm.default.get.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_name': 'Context School', 'default_amount': 5000, 'default_state': 'confirmed'}</field>
+    </record>
+
+    <menuitem
+        id="menu_default_get_lesson"
+        name="Default Get Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_default_get_lesson"
+        sequence="70"/>
+
+    <menuitem
+        id="menu_default_get_lesson_context"
+        name="Default Get Context"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_default_get_lesson_context"
+        sequence="71"/>
+
+</odoo>

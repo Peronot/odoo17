@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_academy_unlink_lesson_tree" model="ir.ui.view">
+        <field name="name">academy.management.unlink.lesson.tree</field>
+        <field name="model">academy_management.unlink.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Unlink Method Lessons">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_academy_unlink_lesson_form" model="ir.ui.view">
+        <field name="name">academy.management.unlink.lesson.form</field>
+        <field name="model">academy_management.unlink.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Unlink Method Lesson">
+                <header>
+                    <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            class="btn-secondary"/>
+                    <button name="action_done"
+                            type="object"
+                            string="Done"
+                            class="btn-success"/>
+                    <button name="action_reset_to_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            class="btn-secondary"/>
+                    <button name="action_delete_current_record"
+                            type="object"
+                            string="Delete Current"
+                            class="btn-danger"/>
+                    <button name="action_delete_draft_records"
+                            type="object"
+                            string="Delete Draft Records"
+                            class="btn-danger"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group string="Unlink Method Example">
+                        <field name="name"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan unlink() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_academy_unlink_lesson_search" model="ir.ui.view">
+        <field name="name">academy.management.unlink.lesson.search</field>
+        <field name="model">academy_management.unlink.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Unlink Method Lessons">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_academy_unlink_lesson" model="ir.actions.act_window">
+        <field name="name">Unlink Method</field>
+        <field name="res_model">academy_management.unlink.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_academy_unlink_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a record, then delete it to test unlink().
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_academy_unlink_lesson"
+        name="Unlink Method"
+        parent="menu_academy_management_root"
+        action="action_academy_unlink_lesson"
+        sequence="60"/>
+
+</odoo>

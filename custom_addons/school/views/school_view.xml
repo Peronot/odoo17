@@ -1,0 +1,56 @@
+<odoo>
+    <record id="wb_school_tree_view" model="ir.ui.view">
+        <field name="name">wb.school.tree.view</field>
+        <field name="model">wb.school</field>
+        <field name="arch" type="xml">
+	            <tree>
+	                <field name="name"/>
+	                <field name="code"/>
+	                <field name="currency_id" invisible="1"/>
+	                <field name="amount"/>
+	            </tree>
+        </field>
+    </record>
+
+    <record id="wb_school_form_view" model="ir.ui.view">
+        <field name="name">wb.school.form.view</field>
+        <field name="model">wb.school</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="image"
+                               widget="image"
+                               class="oe_avatar"
+                               nolabel="1"
+                               max-width="120"
+                               max-height="128"/>
+		                        <field name="name"/>
+		                        <field name="code"/>
+		                        <field name="currency_id" required="1"/>
+		                        <field name="amount"
+		                               string="School Fees"
+		                               placeholder="Enter amount"/>
+		                        <field name="upload_file"
+	                               filename="upload_file_name"
+	                               string="Upload File"/>
+	                        <field name="upload_file_name" invisible="1"/>
+	                        <field name="multi_file_ids" widget="many2many_binary"/>
+	                        <field name="reference_doc"
+	                               placeholder="Select reference document"/>
+	                        <field name="student_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_school_action" model="ir.actions.act_window">
+        <field name="name">Schools</field>
+        <field name="res_model">wb.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="wb_school_root_menu" name="School Management" sequence="20"/>
+    <menuitem id="wb_school_menu" name="Schools" parent="wb_school_root_menu" action="wb_school_action" sequence="10"/>
+</odoo>

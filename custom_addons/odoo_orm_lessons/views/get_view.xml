@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_get_view_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.get.view.lesson.tree</field>
+        <field name="model">odoo.orm.get.view.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Get View Method">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_get_view_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.get.view.lesson.form</field>
+        <field name="model">odoo.orm.get.view.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Get View Method">
+                <header>
+                    <button name="action_show_get_view_result"
+                            type="object"
+                            string="Show get_view() Result"
+                            class="btn-primary"/>
+                    <button name="action_open_hidden_amount_view"
+                            type="object"
+                            string="Open Hidden Amount"
+                            class="btn-secondary"/>
+                    <button name="action_open_normal_view"
+                            type="object"
+                            string="Open Normal View"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group string="Get View Example">
+                        <field name="name"/>
+                        <field name="amount"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan get_view() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_get_view_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.get.view.lesson.search</field>
+        <field name="model">odoo.orm.get.view.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Get View Method">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_get_view_lesson" model="ir.actions.act_window">
+        <field name="name">Get View Method</field>
+        <field name="res_model">odoo.orm.get.view.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_get_view_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a record, then test dynamic view changes from get_view().
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_get_view_lesson"
+        name="Get View Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_get_view_lesson"
+        sequence="90"/>
+
+</odoo>

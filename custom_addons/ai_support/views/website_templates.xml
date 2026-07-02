@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="ai_support_public_page" name="AI Support Public Page">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4 p-lg-5">
+                                <h1 class="mb-2">AI Support</h1>
+                                <p class="text-muted mb-4">Ask your question. If you need a human agent, write human or bini aadam.</p>
+
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="answer">
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>AI:</strong>
+                                        <span t-esc="answer"/>
+                                    </div>
+                                    <t t-if="session and session.handoff_requested">
+                                        <div class="alert alert-warning" role="alert">
+                                            Human support has been requested. A support user will review this session.
+                                        </div>
+                                    </t>
+                                </t>
+
+                                <form action="/ai-support/send" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="customer_name">Name</label>
+                                            <input class="form-control" id="customer_name" name="customer_name" type="text" placeholder="Your name"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="customer_email">Email</label>
+                                            <input class="form-control" id="customer_email" name="customer_email" type="email" placeholder="you@example.com"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="customer_phone">Phone</label>
+                                            <input class="form-control" id="customer_phone" name="customer_phone" type="text" placeholder="Phone"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="topic">Topic</label>
+                                            <select class="form-select" id="topic" name="topic">
+                                                <option value="general">General</option>
+                                                <option value="sales">Sales</option>
+                                                <option value="invoice">Invoice</option>
+                                                <option value="delivery">Delivery</option>
+                                                <option value="technical">Technical</option>
+                                                <option value="accounting">Accounting</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="message">Message</label>
+                                            <textarea class="form-control" id="message" name="message" rows="5" required="required" placeholder="Write your question here..."></textarea>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary mt-4" type="submit">Send to AI</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

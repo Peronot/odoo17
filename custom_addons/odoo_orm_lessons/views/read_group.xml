@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_read_group_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.read.group.lesson.tree</field>
+        <field name="model">odoo.orm.read.group.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Read Group Method">
+                <field name="name"/>
+                <field name="school_id"/>
+                <field name="gender"/>
+                <field name="amount"/>
+                <field name="score"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_read_group_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.read.group.lesson.form</field>
+        <field name="model">odoo.orm.read.group.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Read Group Method">
+                <header>
+                    <button name="action_create_sample_records"
+                            type="object"
+                            string="Create Samples"
+                            class="btn-secondary"/>
+                    <button name="action_group_by_school_count"
+                            type="object"
+                            string="Group By School"
+                            class="btn-primary"/>
+                    <button name="action_domain_group_male_students"
+                            type="object"
+                            string="Male By School"
+                            class="btn-primary"/>
+                    <button name="action_sum_by_school"
+                            type="object"
+                            string="Sum By School"
+                            class="btn-secondary"/>
+                    <button name="action_average_by_school"
+                            type="object"
+                            string="Avg By School"
+                            class="btn-secondary"/>
+                    <button name="action_max_min_by_school"
+                            type="object"
+                            string="Max / Min"
+                            class="btn-secondary"/>
+                    <button name="action_multiple_group_lazy_true"
+                            type="object"
+                            string="Lazy True"
+                            class="btn-secondary"/>
+                    <button name="action_multiple_group_lazy_false"
+                            type="object"
+                            string="Lazy False"
+                            class="btn-secondary"/>
+                    <button name="action_order_limit_offset"
+                            type="object"
+                            string="Order Limit Offset"
+                            class="btn-secondary"/>
+                    <button name="action_compare_read_and_read_group"
+                            type="object"
+                            string="Read vs Group"
+                            class="btn-success"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group string="Read Group Example">
+                        <field name="name"/>
+                        <field name="school_id"/>
+                        <field name="gender"/>
+                        <field name="amount"/>
+                        <field name="score"/>
+                        <field name="state"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan read_group() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_read_group_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.read.group.lesson.search</field>
+        <field name="model">odoo.orm.read.group.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Read Group Method">
+                <field name="name"/>
+                <field name="school_id"/>
+                <field name="gender"/>
+                <field name="amount"/>
+                <field name="score"/>
+                <filter name="male" string="Male" domain="[('gender', '=', 'male')]"/>
+                <filter name="female" string="Female" domain="[('gender', '=', 'female')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_school" string="School" context="{'group_by': 'school_id'}"/>
+                    <filter name="group_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_read_group_lesson" model="ir.actions.act_window">
+        <field name="name">Read Group Method</field>
+        <field name="res_model">odoo.orm.read.group.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_read_group_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create records, then test Odoo ORM read_group().
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_read_group_lesson"
+        name="Read Group Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_read_group_lesson"
+        sequence="40"/>
+
+</odoo>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ensure_one_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.ensure.one.lesson.tree</field>
+        <field name="model">odoo.orm.ensure.one.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Ensure One Method">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ensure_one_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.ensure.one.lesson.form</field>
+        <field name="model">odoo.orm.ensure.one.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Ensure One Method">
+                <header>
+                    <button name="action_create_sample_records"
+                            type="object"
+                            string="Create Samples"
+                            class="btn-secondary"/>
+                    <button name="action_print_single_name"
+                            type="object"
+                            string="Print Single Name"
+                            class="btn-primary"/>
+                    <button name="action_confirm_single"
+                            type="object"
+                            string="Confirm Single"
+                            class="btn-primary"/>
+                    <button name="action_done_single"
+                            type="object"
+                            string="Done Single"
+                            class="btn-success"/>
+                    <button name="action_confirm_all_with_loop"
+                            type="object"
+                            string="Confirm Selected Loop"
+                            class="btn-secondary"/>
+                    <button name="action_show_multiple_error"
+                            type="object"
+                            string="Multiple Error Example"
+                            class="btn-secondary"/>
+                    <button name="action_show_empty_error"
+                            type="object"
+                            string="Empty Error Example"
+                            class="btn-secondary"/>
+                    <button name="action_compare_ensure_one_and_loop"
+                            type="object"
+                            string="ensure_one vs Loop"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group string="Ensure One Example">
+                        <field name="name"/>
+                        <field name="amount"/>
+                        <field name="state"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan ensure_one() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensure_one_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.ensure.one.lesson.search</field>
+        <field name="model">odoo.orm.ensure.one.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Ensure One Method">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="state"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensure_one_lesson" model="ir.actions.act_window">
+        <field name="name">Ensure One Method</field>
+        <field name="res_model">odoo.orm.ensure.one.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ensure_one_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create records, then test Odoo ORM ensure_one().
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_ensure_one_lesson"
+        name="Ensure One Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_ensure_one_lesson"
+        sequence="100"/>
+
+</odoo>

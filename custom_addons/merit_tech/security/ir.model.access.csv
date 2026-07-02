@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_merit_tech_student,merit.tech.student,model_merit_tech_student,base.group_user,1,1,1,1
+access_merit_tech_create_special,merit.tech.create.special,model_merit_tech_create_special,base.group_user,1,1,1,1
+access_merit_tech_create_special_line,merit.tech.create.special.line,model_merit_tech_create_special_line,base.group_user,1,1,1,1
+access_merit_tech_create_special_tag,merit.tech.create.special.tag,model_merit_tech_create_special_tag,base.group_user,1,1,1,1

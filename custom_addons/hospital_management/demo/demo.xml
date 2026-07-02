@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_patient_ahmed" model="hospital.patient">
+        <field name="name">Ahmed Ali</field>
+        <field name="age">32</field>
+        <field name="phone">0610000000</field>
+        <field name="notes">Demo patient for custom logging practice.</field>
+    </record>
+
+    <record id="demo_patient_no_phone" model="hospital.patient">
+        <field name="name">Amina Hassan</field>
+        <field name="age">27</field>
+        <field name="notes">Click Test Logs to see a warning because phone is empty.</field>
+    </record>
+</odoo>

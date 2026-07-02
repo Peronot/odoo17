@@ -1,0 +1,106 @@
+<odoo>
+  <data>
+    <record id="view_merit_tech_create_special_tree" model="ir.ui.view">
+      <field name="name">merit.tech.create.special.tree</field>
+      <field name="model">merit.tech.create.special</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_merit_tech_create_special_form" model="ir.ui.view">
+      <field name="name">merit.tech.create.special.form</field>
+      <field name="model">merit.tech.create.special</field>
+      <field name="arch" type="xml">
+        <form string="Create Special">
+          <header>
+            <!-- Create Special Command lesson buttons -->
+            <button name="action_create_with_command_create"
+                    type="object"
+                    string="Create With Command.create"
+                    class="btn-primary"/>
+            <button name="action_create_with_old_tuple"
+                    type="object"
+                    string="Create With (0,0,vals)"/>
+            <!-- Update Special Command lesson buttons -->
+            <button name="action_update_with_command_update"
+                    type="object"
+                    string="Update With Command.update"
+                    invisible="not line_ids"/>
+            <button name="action_update_with_old_tuple"
+                    type="object"
+                    string="Update With (1,id,vals)"
+                    invisible="not line_ids"/>
+            <!-- Delete Special Command lesson buttons -->
+            <button name="action_delete_with_command_delete"
+                    type="object"
+                    string="Delete With Command.delete"
+                    invisible="not line_ids"/>
+            <button name="action_delete_with_old_tuple"
+                    type="object"
+                    string="Delete With (2,id)"
+                    invisible="not line_ids"/>
+            <!-- Unlink Special Command lesson buttons -->
+            <button name="action_unlink_with_command_unlink"
+                    type="object"
+                    string="Unlink With Command.unlink"
+                    invisible="not tag_ids"/>
+            <button name="action_unlink_with_old_tuple"
+                    type="object"
+                    string="Unlink With (3,id)"
+                    invisible="not tag_ids"/>
+            <!-- Link Special Command lesson buttons -->
+            <button name="action_link_with_command_link"
+                    type="object"
+                    string="Link With Command.link"/>
+            <button name="action_link_with_old_tuple"
+                    type="object"
+                    string="Link With (4,id)"/>
+            <!-- Clear Special Command lesson buttons -->
+            <button name="action_clear_with_command_clear"
+                    type="object"
+                    string="Clear With Command.clear"
+                    invisible="not tag_ids"/>
+            <button name="action_clear_with_old_tuple"
+                    type="object"
+                    string="Clear With (5,0,0)"
+                    invisible="not tag_ids"/>
+            <!-- Set Special Command lesson buttons -->
+            <button name="action_set_with_command_set"
+                    type="object"
+                    string="Set With Command.set"/>
+            <button name="action_set_with_old_tuple"
+                    type="object"
+                    string="Set With (6,0,ids)"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="tag_ids" widget="many2many_tags"/>
+            </group>
+            <field name="line_ids">
+              <tree editable="bottom">
+                <field name="name"/>
+                <field name="age"/>
+              </tree>
+            </field>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_merit_tech_create_special" model="ir.actions.act_window">
+      <field name="name">Create Special</field>
+      <field name="res_model">merit.tech.create.special</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_merit_tech_create_special"
+              name="Create Special"
+              parent="menu_merit_tech_root"
+              action="action_merit_tech_create_special"
+              sequence="20"/>
+  </data>
+</odoo>

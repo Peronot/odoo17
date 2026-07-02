@@ -1,0 +1,12 @@
+<odoo>
+    <record id="wb_student_form_view_inherit_school" model="ir.ui.view">
+        <field name="name">wb.student.form.view.inherit.school</field>
+        <field name="model">wb.student</field>
+        <field name="inherit_id" ref="student.wb_student_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='course_ids']" position="after">
+                <field name="school_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

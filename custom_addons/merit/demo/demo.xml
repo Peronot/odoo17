@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_merit_company_1" model="merit.company">
+        <field name="name">Merit Company</field>
+        <field name="code">MERIT-001</field>
+        <field name="contact_person">Administrator</field>
+        <field name="phone">+252 61 0000000</field>
+        <field name="email">info@merit.example</field>
+        <field name="website">https://meritadvisory.so/</field>
+        <field name="address">Mogadishu, Somalia</field>
+        <field name="notes">Demo company record for the Merit module.</field>
+    </record>
+</odoo>

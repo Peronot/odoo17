@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="jamhuriyo_tag_vendor" model="res.partner.category">
+        <field name="name">Jamhuriyo Vendor</field>
+    </record>
+
+    <record id="jamhuriyo_tag_prospect" model="res.partner.category">
+        <field name="name">Jamhuriyo Prospect</field>
+    </record>
+
+    <record id="jamhuriyo_tag_employee" model="res.partner.category">
+        <field name="name">Jamhuriyo Employee</field>
+    </record>
+
+    <record id="jamhuriyo_record_musacab" model="jamhuriyo.record">
+        <field name="name">Musacab XML Image</field>
+        <field name="age" eval="25"/>
+        <field name="number">JAM-IMG-001</field>
+        <field name="is_default_demo" eval="True"/>
+        <field name="joining_date" eval="datetime.today().date()"/>
+        <field name="meeting_datetime" eval="datetime.today()"/>
+        <field name="follow_up_date" eval="datetime.today().date() + relativedelta(days=10)"/>
+        <field name="image_1920" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="country_id" ref="base.ae"/>
+        <field name="title_id" ref="base.res_partner_title_mister"/>
+        <field name="category_ids" eval="[(6, 0, [ref('jamhuriyo.jamhuriyo_tag_vendor'), ref('jamhuriyo.jamhuriyo_tag_prospect')])]"/>
+        <field name="binary_file" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="file_name">musacab.jpeg</field>
+    </record>
+    <record id="jamhuriyo_record_musacab12" model="jamhuriyo.record">
+        <field name="name">cali xasan nuur</field>
+        <field name="age" eval="20"/>
+        <field name="number">JAM-IMG-001</field>
+        <field name="is_default_demo" eval="True"/>
+        <field name="joining_date" eval="datetime.today().date()"/>
+        <field name="meeting_datetime" eval="datetime.today()"/>
+        <field name="follow_up_date" eval="datetime.today().date() + relativedelta(days=10)"/>
+        <field name="image_1920" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="country_id" ref="base.ae"/>
+        <field name="title_id" ref="base.res_partner_title_mister"/>
+        <field name="category_ids" eval="[(6, 0, [ref('jamhuriyo.jamhuriyo_tag_vendor'), ref('jamhuriyo.jamhuriyo_tag_prospect')])]"/>
+        <field name="binary_file" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="file_name">musacab.jpeg</field>
+    </record>
+        <record id="jamhuriyo_record_musacab" model="jamhuriyo.record">
+        <field name="name">muuse farax</field>
+        <field name="age" eval="12"/>
+        <field name="number">JAM-IMG-0034</field>
+        <field name="is_default_demo" eval="True"/>
+        <field name="joining_date" eval="datetime.today().date()"/>
+        <field name="meeting_datetime" eval="datetime.today()"/>
+        <field name="follow_up_date" eval="datetime.today().date() + relativedelta(days=10)"/>
+        <field name="image_1920" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="country_id" ref="base.ae"/>
+        <field name="title_id" ref="base.res_partner_title_mister"/>
+        <field name="category_ids" eval="[(6, 0, [ref('jamhuriyo.jamhuriyo_tag_vendor'), ref('jamhuriyo.jamhuriyo_tag_prospect')])]"/>
+        <field name="binary_file" type="base64" file="jamhuriyo/data/musacab.jpeg"/>
+        <field name="file_name">musacab.jpeg</field>
+    </record>
+    <record id="jamhuriyo_record_siis" model="jamhuriyo.record">
+        <field name="name">Siis XML Image</field>
+        <field name="age" eval="30"/>
+        <field name="number">JAM-IMG-002</field>
+        <field name="is_default_demo" eval="False"/>
+        <field name="joining_date" eval="datetime.today().date()"/>
+        <field name="meeting_datetime" eval="datetime.today()"/>
+        <field name="follow_up_date" eval="datetime.today().date() + relativedelta(months=1)"/>
+        <field name="image_1920" type="base64" file="jamhuriyo/data/siis.jpeg"/>
+        <field name="country_id" ref="base.ae"/>
+        <field name="title_id" ref="base.res_partner_title_madam"/>
+        <field name="category_ids" eval="[(6, 0, [ref('jamhuriyo.jamhuriyo_tag_vendor'), ref('jamhuriyo.jamhuriyo_tag_prospect')]), (4, ref('jamhuriyo.jamhuriyo_tag_employee'))]"/>
+        <field name="binary_file" type="base64" file="jamhuriyo/data/siis.jpeg"/>
+        <field name="file_name">siis.jpeg</field>
+    </record>
+
+    <record id="jamhuriyo_line_musacab_001" model="jamhuriyo.record.line">
+        <field name="name">Musacab registration fee</field>
+        <field name="amount" eval="100.0"/>
+        <field name="record_id" ref="jamhuriyo.jamhuriyo_record_musacab"/>
+    </record>
+
+    <record id="jamhuriyo_line_musacab_002" model="jamhuriyo.record.line">
+        <field name="name">Musacab monthly fee</field>
+        <field name="amount" eval="50.0"/>
+        <field name="record_id" ref="jamhuriyo.jamhuriyo_record_musacab"/>
+    </record>
+
+    <record id="jamhuriyo_line_siis_001" model="jamhuriyo.record.line">
+        <field name="name">Siis registration fee</field>
+        <field name="amount" eval="150.0"/>
+        <field name="record_id" ref="jamhuriyo.jamhuriyo_record_siis"/>
+    </record>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_name_search_student_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.name.search.student.tree</field>
+        <field name="model">odoo.orm.name.search.student</field>
+        <field name="arch" type="xml">
+            <tree string="Name Search Students">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="gender"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_name_search_student_form" model="ir.ui.view">
+        <field name="name">odoo.orm.name.search.student.form</field>
+        <field name="model">odoo.orm.name.search.student</field>
+        <field name="arch" type="xml">
+            <form string="Name Search Student">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="gender"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_name_search_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.name.search.lesson.tree</field>
+        <field name="model">odoo.orm.name.search.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Name Search Method">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="search_term"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_name_search_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.name.search.lesson.form</field>
+        <field name="model">odoo.orm.name.search.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Name Search Method">
+                <header>
+                    <button name="action_create_sample_students"
+                            type="object"
+                            string="Create Sample Students"
+                            class="btn-secondary"/>
+                    <button name="action_test_name_search"
+                            type="object"
+                            string="Test _name_search()"
+                            class="btn-primary"/>
+                    <button name="action_compare_default_name_search"
+                            type="object"
+                            string="Default vs Custom"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group string="Name Search Example">
+                        <field name="name"/>
+                        <field name="student_id"/>
+                        <field name="search_term"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan _name_search() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_name_search_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.name.search.lesson.search</field>
+        <field name="model">odoo.orm.name.search.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Name Search Method">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="search_term"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_name_search_lesson" model="ir.actions.act_window">
+        <field name="name">Name Search Method</field>
+        <field name="res_model">odoo.orm.name.search.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_name_search_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create sample students, then search the Many2one field by gender, code, phone, or email.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_name_search_student" model="ir.actions.act_window">
+        <field name="name">Name Search Students</field>
+        <field name="res_model">odoo.orm.name.search.student</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_name_search_lesson"
+        name="Name Search Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_name_search_lesson"
+        sequence="80"/>
+
+    <menuitem
+        id="menu_name_search_student"
+        name="Name Search Students"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_name_search_student"
+        sequence="81"/>
+
+</odoo>

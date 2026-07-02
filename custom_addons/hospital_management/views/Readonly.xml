@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_readonly_demo_tree" model="ir.ui.view">
+        <field name="name">hospital.readonly.demo.tree</field>
+        <field name="model">hospital.readonly.demo</field>
+        <field name="arch" type="xml">
+            <tree string="Readonly Attribute Lesson">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="ref"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_readonly_demo_form" model="ir.ui.view">
+        <field name="name">hospital.readonly.demo.form</field>
+        <field name="model">hospital.readonly.demo</field>
+        <field name="arch" type="xml">
+            <form string="Readonly Attribute Lesson">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="amount"/>
+                        <field name="ref" readonly="amount == 1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_readonly_demo" model="ir.actions.act_window">
+        <field name="name">Readonly Attribute</field>
+        <field name="res_model">hospital.readonly.demo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="hospital_readonly_demo_record" model="hospital.readonly.demo">
+        <field name="name">Weblearns-1-Record</field>
+        <field name="amount">0.0</field>
+        <field name="ref" eval="False"/>
+    </record>
+
+    <menuitem id="menu_hospital_readonly_demo"
+              name="Readonly Attribute"
+              parent="menu_hospital_root"
+              action="action_hospital_readonly_demo"
+              sequence="40"/>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jamhuriyo_record,jamhuriyo.record,model_jamhuriyo_record,base.group_user,1,1,1,1
+access_jamhuriyo_record_line,jamhuriyo.record.line,model_jamhuriyo_record_line,base.group_user,1,1,1,1

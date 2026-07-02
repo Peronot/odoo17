@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_academy_student,academy.student,model_academy_management_student,base.group_user,1,1,1,1
+access_academy_create_lesson,academy.create.lesson,model_academy_management_create_lesson,base.group_user,1,1,1,1
+access_academy_custom_method_lesson,academy.custom.method.lesson,model_academy_management_custom_method_lesson,base.group_user,1,1,1,1
+access_academy_write_lesson,academy.write.lesson,model_academy_management_write_lesson,base.group_user,1,1,1,1
+access_academy_copy_lesson,academy.copy.lesson,model_academy_management_copy_lesson,base.group_user,1,1,1,1
+access_academy_unlink_lesson,academy.unlink.lesson,model_academy_management_unlink_lesson,base.group_user,1,1,1,1
+access_academy_exists_lesson,academy.exists.lesson,model_academy_management_exists_lesson,base.group_user,1,1,1,1
+access_academy_search_lesson,academy.search.lesson,model_academy_management_search_lesson,base.group_user,1,1,1,1

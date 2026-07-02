@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web.HomeMenu">
+        <div class="o_home_menu">
+            <div class="o_home_menu_scroll">
+                <div class="o_home_menu_grid">
+                    <a
+                        t-foreach="apps"
+                        t-as="app"
+                        t-key="app.id"
+                        class="o_home_menu_app"
+                        t-att-href="getMenuItemHref(app)"
+                        t-att-data-menu-xmlid="app.xmlid"
+                        t-att-data-menu-id="app.id"
+                        t-on-click.prevent="() => this.openApp(app)"
+                    >
+                        <span class="o_home_menu_icon">
+                            <img
+                                t-if="app.iconSrc"
+                                t-att-src="app.iconSrc"
+                                t-att-alt="app.label"
+                            />
+                            <span
+                                t-elif="app.webIcon"
+                                class="o_home_menu_icon_font"
+                                t-att-style="`background-color: ${app.webIcon.backgroundColor || '#017e84'}; color: ${app.webIcon.color || '#ffffff'};`"
+                            >
+                                <i t-att-class="app.webIcon.iconClass || 'oi oi-apps'"/>
+                            </span>
+                            <span
+                                t-else=""
+                                class="o_home_menu_icon_fallback"
+                                t-att-title="app.label"
+                            >
+                                <t t-esc="app.label[0]"/>
+                            </span>
+                        </span>
+                        <span class="o_home_menu_label" t-esc="app.label"/>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

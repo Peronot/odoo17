@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_odoo_method_fields_get_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.method.fields.get.lesson.tree</field>
+        <field name="model">odoo.method.fields.get.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="How to use fields_get() method in Odoo">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_fields_get_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.method.fields.get.lesson.form</field>
+        <field name="model">odoo.method.fields.get.lesson</field>
+        <field name="arch" type="xml">
+            <form string="How to use fields_get() method in Odoo">
+                <header>
+                    <button name="action_get_all_fields" type="object" string="All Fields" class="btn-primary"/>
+                    <button name="action_get_specific_fields" type="object" string="Specific Fields" class="btn-primary"/>
+                    <button name="action_get_specific_attributes" type="object" string="Specific Attributes" class="btn-secondary"/>
+                    <button name="action_common_attributes" type="object" string="Common Attributes" class="btn-secondary"/>
+                    <button name="action_integration_schema" type="object" string="Integration Schema" class="btn-secondary"/>
+                    <button name="action_compare_fields_get_and_fields" type="object" string="fields_get vs _fields" class="btn-secondary"/>
+                    <button name="action_key_takeaways" type="object" string="Key Takeaways" class="btn-success"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group col="1" class="oe_full_width">
+                        <field name="output_html"
+                               readonly="1"
+                               nolabel="1"
+                               widget="html"
+                               colspan="4"
+                               class="w-100"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Notes for fields_get() lesson..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odoo_method_fields_get_lesson" model="ir.actions.act_window">
+        <field name="name">How to use fields_get()</field>
+        <field name="res_model">odoo.method.fields.get.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a lesson record, then test fields_get() examples.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_how_to_use_fields_get_lesson"
+        name="How to use fields_get()"
+        parent="menu_odoo_method_examples_root"
+        action="action_odoo_method_fields_get_lesson"
+        sequence="30"/>
+
+</odoo>

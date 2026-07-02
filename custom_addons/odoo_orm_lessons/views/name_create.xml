@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_name_create_school_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.name.create.school.tree</field>
+        <field name="model">odoo.orm.name.create.school</field>
+        <field name="arch" type="xml">
+            <tree string="Name Create Schools">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_name_create_school_form" model="ir.ui.view">
+        <field name="name">odoo.orm.name.create.school.form</field>
+        <field name="model">odoo.orm.name.create.school</field>
+        <field name="arch" type="xml">
+            <form string="Name Create School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_name_create_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.name.create.lesson.tree</field>
+        <field name="model">odoo.orm.name.create.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Name Create Method">
+                <field name="name"/>
+                <field name="school_id"/>
+                <field name="quick_create_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_name_create_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.name.create.lesson.form</field>
+        <field name="model">odoo.orm.name.create.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Name Create Method">
+                <header>
+                    <button name="action_create_sample_schools"
+                            type="object"
+                            string="Create Sample Schools"
+                            class="btn-secondary"/>
+                    <button name="action_call_name_create"
+                            type="object"
+                            string="Call name_create()"
+                            class="btn-primary"/>
+                    <button name="action_compare_create_and_name_create"
+                            type="object"
+                            string="Create vs name_create"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group string="Name Create Example">
+                        <field name="name"/>
+                        <field name="school_id"/>
+                        <field name="quick_create_name"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan name_create() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_name_create_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.name.create.lesson.search</field>
+        <field name="model">odoo.orm.name.create.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Name Create Method">
+                <field name="name"/>
+                <field name="school_id"/>
+                <field name="quick_create_name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_name_create_lesson" model="ir.actions.act_window">
+        <field name="name">Name Create Method</field>
+        <field name="res_model">odoo.orm.name.create.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_name_create_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a record, then test Odoo ORM name_create().
+            </p>
+        </field>
+    </record>
+
+    <record id="action_name_create_school" model="ir.actions.act_window">
+        <field name="name">Name Create Schools</field>
+        <field name="res_model">odoo.orm.name.create.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_name_create_lesson"
+        name="Name Create Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_name_create_lesson"
+        sequence="60"/>
+
+    <menuitem
+        id="menu_name_create_school"
+        name="Name Create Schools"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_name_create_school"
+        sequence="61"/>
+
+</odoo>

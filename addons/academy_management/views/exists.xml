@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_academy_exists_lesson_tree" model="ir.ui.view">
+        <field name="name">academy.management.exists.lesson.tree</field>
+        <field name="model">academy_management.exists.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Exists Method Lessons">
+                <field name="name"/>
+                <field name="target_record_id"/>
+                <field name="target_record_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_academy_exists_lesson_form" model="ir.ui.view">
+        <field name="name">academy.management.exists.lesson.form</field>
+        <field name="model">academy_management.exists.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Exists Method Lesson">
+                <header>
+                    <button name="action_create_sample_record"
+                            type="object"
+                            string="Create Sample"
+                            class="btn-secondary"/>
+                    <button name="action_check_target_record"
+                            type="object"
+                            string="Check ID Exists"
+                            class="btn-primary"/>
+                    <button name="action_filter_existing_records"
+                            type="object"
+                            string="Filter Existing IDs"
+                            class="btn-secondary"/>
+                    <button name="action_strict_check_records"
+                            type="object"
+                            string="Strict Check IDs"
+                            class="btn-secondary"/>
+                    <button name="action_safe_delete_target_record"
+                            type="object"
+                            string="Safe Delete ID"
+                            class="btn-danger"/>
+                </header>
+                <sheet>
+                    <group string="Exists Method Example">
+                        <field name="name"/>
+                        <field name="target_record_id"/>
+                        <field name="target_record_ids" placeholder="Example: 1, 2, 9999"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan exists() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_academy_exists_lesson_search" model="ir.ui.view">
+        <field name="name">academy.management.exists.lesson.search</field>
+        <field name="model">academy_management.exists.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Exists Method Lessons">
+                <field name="name"/>
+                <field name="target_record_id"/>
+                <field name="target_record_ids"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_academy_exists_lesson" model="ir.actions.act_window">
+        <field name="name">Exists Method</field>
+        <field name="res_model">academy_management.exists.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_academy_exists_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a record, then test browse() with exists().
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_academy_exists_lesson"
+        name="Exists Method"
+        parent="menu_academy_management_root"
+        action="action_academy_exists_lesson"
+        sequence="70"/>
+
+</odoo>

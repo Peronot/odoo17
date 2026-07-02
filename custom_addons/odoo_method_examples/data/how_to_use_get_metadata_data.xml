@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="student_metadata_xml_record" model="odoo.method.get.metadata.student">
+        <field name="name">XML Student</field>
+        <field name="note">This record was created from module XML data.</field>
+    </record>
+</odoo>

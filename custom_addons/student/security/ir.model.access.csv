@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wb_student_user,access.wb.student.user,model_wb_student,base.group_user,1,1,1,1
+access_wb_school_user,access.wb.school.user,model_wb_school,base.group_user,1,1,1,1
+access_wb_student_guardian_user,access.wb.student.guardian.user,model_wb_student_guardian,base.group_user,1,1,1,1
+access_wb_student_course_user,access.wb.student.course.user,model_wb_student_course,base.group_user,1,1,1,1
+access_school_courses_user,access.school.courses.user,model_school_courses,base.group_user,1,1,1,1
+access_school_semesters_user,access.school.semesters.user,model_school_semesters,base.group_user,1,1,1,1

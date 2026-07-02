@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_required_demo_tree" model="ir.ui.view">
+        <field name="name">hospital.required.demo.tree</field>
+        <field name="model">hospital.required.demo</field>
+        <field name="arch" type="xml">
+            <tree string="Required Attribute Lesson">
+                <field name="name"/>
+                <field name="amount"/>
+                <field name="ref"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_required_demo_form" model="ir.ui.view">
+        <field name="name">hospital.required.demo.form</field>
+        <field name="model">hospital.required.demo</field>
+        <field name="arch" type="xml">
+            <form string="Required Attribute Lesson">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="amount"/>
+                        <field name="ref" required="amount == 0"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_required_demo" model="ir.actions.act_window">
+        <field name="name">Required Attribute Lesson</field>
+        <field name="res_model">hospital.required.demo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_required_demo"
+              name="Required Attribute"
+              parent="menu_hospital_root"
+              action="action_hospital_required_demo"
+              sequence="60"/>
+</odoo>

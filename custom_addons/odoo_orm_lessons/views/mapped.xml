@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mapped_school_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.school.tree</field>
+        <field name="model">odoo.orm.mapped.school</field>
+        <field name="arch" type="xml">
+            <tree string="Mapped Schools">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mapped_school_form" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.school.form</field>
+        <field name="model">odoo.orm.mapped.school</field>
+        <field name="arch" type="xml">
+            <form string="Mapped School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                    <group string="Students">
+                        <field name="student_ids" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mapped_tag_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.tag.tree</field>
+        <field name="model">odoo.orm.mapped.tag</field>
+        <field name="arch" type="xml">
+            <tree string="Mapped Tags">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mapped_tag_form" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.tag.form</field>
+        <field name="model">odoo.orm.mapped.tag</field>
+        <field name="arch" type="xml">
+            <form string="Mapped Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mapped_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.lesson.tree</field>
+        <field name="model">odoo.orm.mapped.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="Mapped Method">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="student_fees"/>
+                <field name="school_id"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mapped_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.lesson.form</field>
+        <field name="model">odoo.orm.mapped.lesson</field>
+        <field name="arch" type="xml">
+            <form string="Mapped Method">
+                <header>
+                    <button name="action_create_sample_records"
+                            type="object"
+                            string="Create Samples"
+                            class="btn-secondary"/>
+                    <button name="action_mapped_names"
+                            type="object"
+                            string="Mapped Names"
+                            class="btn-primary"/>
+                    <button name="action_mapped_emails"
+                            type="object"
+                            string="Mapped Emails"
+                            class="btn-primary"/>
+                    <button name="action_mapped_fees_sum"
+                            type="object"
+                            string="Mapped Fees Sum"
+                            class="btn-success"/>
+                    <button name="action_mapped_many2one_schools"
+                            type="object"
+                            string="Mapped Many2one"
+                            class="btn-secondary"/>
+                    <button name="action_mapped_school_names"
+                            type="object"
+                            string="Mapped School Names"
+                            class="btn-secondary"/>
+                    <button name="action_mapped_one2many_students"
+                            type="object"
+                            string="Mapped One2many"
+                            class="btn-secondary"/>
+                    <button name="action_mapped_many2many_tags"
+                            type="object"
+                            string="Mapped Many2many"
+                            class="btn-secondary"/>
+                    <button name="action_compare_loop_and_mapped"
+                            type="object"
+                            string="Loop vs Mapped"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group string="Mapped Example">
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="student_fees"/>
+                        <field name="active_student"/>
+                        <field name="school_id"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                    </group>
+                    <group string="Result">
+                        <field name="last_result" readonly="1"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Qor sharaxaad ama note ku saabsan mapped() method..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mapped_lesson_search" model="ir.ui.view">
+        <field name="name">odoo.orm.mapped.lesson.search</field>
+        <field name="model">odoo.orm.mapped.lesson</field>
+        <field name="arch" type="xml">
+            <search string="Mapped Method">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="school_id"/>
+                <field name="tag_ids"/>
+                <filter name="active_student" string="Active" domain="[('active_student', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mapped_lesson" model="ir.actions.act_window">
+        <field name="name">Mapped Method</field>
+        <field name="res_model">odoo.orm.mapped.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_mapped_lesson_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create records, then test Odoo ORM mapped().
+            </p>
+        </field>
+    </record>
+
+    <record id="action_mapped_school" model="ir.actions.act_window">
+        <field name="name">Mapped Schools</field>
+        <field name="res_model">odoo.orm.mapped.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_mapped_tag" model="ir.actions.act_window">
+        <field name="name">Mapped Tags</field>
+        <field name="res_model">odoo.orm.mapped.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_mapped_lesson"
+        name="Mapped Method"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_mapped_lesson"
+        sequence="120"/>
+
+    <menuitem
+        id="menu_mapped_school"
+        name="Mapped Schools"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_mapped_school"
+        sequence="121"/>
+
+    <menuitem
+        id="menu_mapped_tag"
+        name="Mapped Tags"
+        parent="menu_odoo_orm_lessons_root"
+        action="action_mapped_tag"
+        sequence="122"/>
+
+</odoo>

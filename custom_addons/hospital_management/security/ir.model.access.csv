@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_patient_user,hospital.patient.user,model_hospital_patient,base.group_user,1,1,1,1
+access_hospital_auto_field_demo_user,hospital.auto.field.demo.user,model_hospital_auto_field_demo,base.group_user,1,1,1,1
+access_hospital_name_table_demo_user,hospital.name.table.demo.user,model_hospital_name_table_demo,base.group_user,1,1,1,1
+access_hospital_readonly_demo_user,hospital.readonly.demo.user,model_hospital_readonly_demo,base.group_user,1,1,1,1
+access_hospital_invisible_demo,hospital.invisible.demo access,model_hospital_invisible_demo,,1,1,1,1
+access_hospital_required_demo,hospital.required.demo access,model_hospital_required_demo,,1,1,1,1

@@ -1,0 +1,472 @@
+<odoo>
+    <record id="wb_student_tree_view" model="ir.ui.view">
+        <field name="name">wb.student.tree.view</field>
+        <field name="model">wb.student</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="photo" widget="image"/>
+                <field name="name"/>
+                <field name="student_name"/>
+                <field name="student_code"/>
+                <field name="student_phone"/>
+                <field name="school_id"/>
+                <field name="courses"/>
+                <field name="roll_number"/>
+                <field name="student_fees"/>
+                <field name="age"/>
+                <field name="custom"/>
+                <field name="exam_marks"/>
+                <field name="assignment_marks"/>
+                <field name="total_marks"/>
+                <field name="average_score"/>
+                <field name="status"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wb_student_form_view" model="ir.ui.view">
+        <field name="name">wb.student.form.view</field>
+        <field name="model">wb.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_store_json_data"
+                            type="object"
+                            string="Store JSON Data"
+                            class="btn-primary"/>
+                    <!-- Cashirka 40: Button-kan wuxuu wacayaa custom method caadi ah oo Python model-ka lagu qoray. -->
+                    <button name="action_print_clicked"
+                            type="object"
+                            string="Custom Method"
+                            class="btn-primary"/>
+                    <!-- Cashirka 40: Button-kan wuxuu wacayaa custom method sameeya validation kadibna write() isticmaala. -->
+                    <button name="action_confirm_student"
+                            type="object"
+                            string="Confirm"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 40: Button-kan wuxuu custom method dhexdiisa ku abuurayaa school cusub isagoo create() wacaya. -->
+                    <button name="action_create_school_from_student"
+                            type="object"
+                            string="Create School"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 40: Button-kan wuxuu hal custom method ku abuurayaa school records badan. -->
+                    <button name="action_create_multiple_schools"
+                            type="object"
+                            string="Create 5 Schools"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 40: Button-kan wuxuu public method ka wacayaa private/helper method. -->
+                    <button name="action_mark_done"
+                            type="object"
+                            string="Done"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 42: Button-kan wuxuu current student record-ka ku duplicate-gareynayaa copy() method. -->
+                    <button name="action_duplicate_record"
+                            type="object"
+                            string="Duplicate Record"
+                            class="btn-primary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu tirtirayaa school-ka student-ka ku xiran isagoo exists() iyo unlink() isticmaalaya. -->
+                    <button name="action_delete_related_school"
+                            type="object"
+                            string="Delete School"
+                            class="btn-danger"/>
+                    <!-- Cashirka 38: Button-kan wuxuu draft school records badan ku tirtirayaa browse(), exists(), iyo unlink(). -->
+                    <button name="action_delete_school_records_with_exists"
+                            type="object"
+                            string="Delete Draft Schools"
+                            class="btn-danger"/>
+                    <!-- Cashirka 44: Button-kan wuxuu browse() kadib exists() ku hubinayaa in school record-ku jiro. -->
+                    <button name="action_lesson_44_check_school_exists"
+                            type="object"
+                            string="Check Exists"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 44: Button-kan wuxuu exists() isticmaalaa ka hor write() update. -->
+                    <button name="action_lesson_44_exists_before_write"
+                            type="object"
+                            string="Exists Before Write"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 44: Button-kan wuxuu records.exists() ku sameynayaa safe filtering ka hor unlink(). -->
+                    <button name="action_lesson_44_safe_delete_schools"
+                            type="object"
+                            string="Safe Delete"
+                            class="btn-danger"/>
+                    <!-- Cashirka 44: Button-kan wuxuu tuurayaa UserError haddii ID kasta oo la browse-gareeyay uusan jirin. -->
+                    <button name="action_lesson_44_strict_exists_check"
+                            type="object"
+                            string="Strict Exists"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu tijaabinayaa browse(), read(), exists(), get_metadata(), iyo ensure_one(). -->
+                    <button name="action_lesson_38_browse_read"
+                            type="object"
+                            string="Browse / Read"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu tijaabinayaa search() iyo search_count(). -->
+                    <button name="action_lesson_38_search_count"
+                            type="object"
+                            string="Search / Count"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu tijaabinayaa filtered(), mapped(), iyo sorted(). -->
+                    <button name="action_lesson_38_recordset_tools"
+                            type="object"
+                            string="Recordset Tools"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu tijaabinayaa read_group() iyo fields_get(). -->
+                    <button name="action_lesson_38_read_group_fields"
+                            type="object"
+                            string="Group / Fields"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box"/>
+                    <field name="photo"
+                           widget="image"
+                           class="oe_avatar"
+                           nolabel="1"
+                           options="{'preview_image': 'photo'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Student full name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Student Information">
+                            <field name="student_code" readonly="1"/>
+                            <field name="roll_number" placeholder="Roll number"/>
+                            <field name="student_phone" placeholder="Phone number"/>
+                            <field name="gender"/>
+                            <field name="status"/>
+                        </group>
+                        <group string="Dates and Age">
+                            <field name="birth_date"/>
+                            <field name="age" readonly="1"/>
+                            <field name="custom" readonly="1"/>
+                            <field name="joining_date" placeholder="Select joining date"/>
+                            <field name="joining_datetime" placeholder="Joining date and time"/>
+                            <field name="register_time"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="School and Guardian">
+                            <field name="school_id"
+                                   string="School"
+                                   placeholder="Select school"/>
+                            <field name="school_name" readonly="1"/>
+                            <field name="guardian_id"/>
+                            <field name="guardian_phone" readonly="1"/>
+                            <field name="courses"/>
+                            <field name="course_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Fees and Files">
+                            <field name="currency_id"/>
+                            <field name="student_fees"/>
+                            <field name="school_fee"/>
+                            <field name="attachment_filename" invisible="1"/>
+                            <field name="attachment" filename="attachment_filename"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Marks">
+                            <field name="exam_marks"/>
+                            <field name="assignment_marks"/>
+                            <field name="total_marks" readonly="1"/>
+                        </group>
+                        <group string="Performance">
+                            <field name="average_score"/>
+                            <field name="total_score" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Address and Notes">
+                            <group>
+                                <field name="address" placeholder="Student address"/>
+                                <field name="description" placeholder="Short description"/>
+                                <field name="long_notes" placeholder="Notes"/>
+                                <field name="biography" widget="html"/>
+                            </group>
+                        </page>
+                        <page string="Invoice">
+                            <group>
+                                <field name="invoice_id"/>
+                                <field name="invoice_user_id" readonly="1"/>
+                                <field name="invoice_date" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Extra Data">
+                            <group>
+                                <field name="extra_data"/>
+                                <field name="school_data"/>
+                                <field name="school_data_text" readonly="1"/>
+                                <field name="reference_id"/>
+                            </group>
+                        </page>
+                        <page string="Dates">
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                        </page>
+                        <page string="Semesters">
+                            <field name="semesters">
+                                <tree editable="bottom">
+                                    <field name="semester_name"/>
+                                    <field name="semester_number"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_school_tree_view" model="ir.ui.view">
+        <field name="name">wb.school.tree.view</field>
+        <field name="model">wb.school</field>
+        <field name="arch" type="xml">
+            <tree>
+                <!-- Cashirka 39: reference-kan waxaa lagu abuurayaa create() override iyo ir.sequence. -->
+                <field name="reference"/>
+		                <field name="name"/>
+                <!-- Cashirka 38: state field-kan waxaa unlink() validation-ku ku hubiyaa protected records. -->
+                <field name="state"/>
+                <!-- Cashirka 39: phone waa field-ka validation-ka create() lagu hubinayo. -->
+                <field name="phone"/>
+                <field name="email"/>
+	                <field name="currency_id" invisible="1"/>
+	                <field name="amount"/>
+	            </tree>
+        </field>
+    </record>
+
+    <record id="wb_school_form_view" model="ir.ui.view">
+        <field name="name">wb.school.form.view</field>
+        <field name="model">wb.school</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Cashirka 41: Button-kan wuxuu current school record-ka ku update-gareynayaa write(). -->
+                    <button name="action_single_update"
+                            type="object"
+                            string="Single Update"
+                            class="btn-primary"/>
+                    <!-- Cashirka 41: Button-kan wuxuu muujinayaa update() method-ka recordset-ka. -->
+                    <button name="action_update_record"
+                            type="object"
+                            string="Update Method"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 41: Button-kan wuxuu records badan isku values ugu update-gareynayaa mass write. -->
+                    <button name="action_mass_update"
+                            type="object"
+                            string="Mass Update"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 41: Button-kan wuxuu record kasta gooni ugu update-gareynayaa loop write. -->
+                    <button name="action_loop_update"
+                            type="object"
+                            string="Loop Update"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu school record-ka ka dhigaa Confirmed si unlink() u diido delete. -->
+                    <button name="action_confirm_school"
+                            type="object"
+                            string="Confirm School"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu school record-ka ku celiyaa Draft si unlink() delete u oggolaado. -->
+                    <button name="action_reset_school_to_draft"
+                            type="object"
+                            string="Reset Draft"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 38: Button-kan wuxuu current school record-ka ku tirtirayaa unlink(). -->
+                    <button name="action_delete_current_school"
+                            type="object"
+                            string="Delete Current"
+                            class="btn-danger"/>
+                    <!-- Cashirka 38: Button-kan wuxuu search() ku helayaa draft schools kadibna mass unlink() sameynayaa. -->
+                    <button name="action_delete_draft_schools"
+                            type="object"
+                            string="Delete Draft Schools"
+                            class="btn-danger"/>
+                    <!-- Cashirka 45: Button-kan wuxuu tijaabinayaa search([]), domain, limit, offset, order, iyo model kale search. -->
+                    <button name="action_lesson_45_search_records"
+                            type="object"
+                            string="Search Records"
+                            class="btn-primary"/>
+                    <!-- Cashirka 45: Button-kan wuxuu tijaabinayaa domain search oo leh conditions badan. -->
+                    <button name="action_lesson_45_search_domain"
+                            type="object"
+                            string="Search Domain"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 45: Button-kan wuxuu tijaabinayaa limit iyo offset pagination. -->
+                    <button name="action_lesson_45_search_pagination"
+                            type="object"
+                            string="Search Page"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 45: Button-kan wuxuu search() recordset kadib ku wacayaa write(). -->
+                    <button name="action_lesson_45_search_and_update"
+                            type="object"
+                            string="Search Update"
+                            class="btn-secondary"/>
+                    <!-- Cashirka 45: Button-kan wuxuu muujinayaa farqiga search() iyo search_count(). -->
+                    <button name="action_lesson_45_search_count_example"
+                            type="object"
+                            string="Search Count"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="image"
+                               widget="image"
+                               class="oe_avatar"
+                               nolabel="1"
+                               max-width="120"
+                               max-height="128"/>
+                        <!-- Cashirka 39: reference waa readonly sababtoo ah create() ayaa automatic u sameynaya. -->
+                        <field name="reference" readonly="1"/>
+                        <!-- Cashirka 39: name haddii programmatically madhan yahay create() wuxuu siinayaa New School. -->
+		                        <field name="name"/>
+                        <!-- Cashirka 38: state-kan wuxuu muujinayaa in unlink() record-kan delete-gareyn karo iyo in kale. -->
+                        <field name="state"/>
+                        <!-- Cashirka 39: phone haddii aan la gelin create() wuxuu bixinayaa ValidationError. -->
+                        <field name="phone"/>
+                        <field name="email"/>
+	                        <field name="currency_id" required="1"/>
+	                        <field name="amount"
+	                               string="School Fees"
+	                               placeholder="Enter amount"/>
+	                        <field name="upload_file"
+	                               filename="upload_file_name"
+	                               string="Upload File"/>
+	                        <field name="upload_file_name" invisible="1"/>
+	                        <field name="multi_file_ids" widget="many2many_binary"/>
+	                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_student_guardian_tree_view" model="ir.ui.view">
+        <field name="name">wb.student.guardian.tree.view</field>
+        <field name="model">wb.student.guardian</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wb_student_guardian_form_view" model="ir.ui.view">
+        <field name="name">wb.student.guardian.form.view</field>
+        <field name="model">wb.student.guardian</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                        <field name="student_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_student_course_tree_view" model="ir.ui.view">
+        <field name="name">wb.student.course.tree.view</field>
+        <field name="model">wb.student.course</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wb_student_course_form_view" model="ir.ui.view">
+        <field name="name">wb.student.course.form.view</field>
+        <field name="model">wb.student.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="student_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_courses_tree_view" model="ir.ui.view">
+        <field name="name">school.courses.tree.view</field>
+        <field name="model">school.courses</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="school_courses_form_view" model="ir.ui.view">
+        <field name="name">school.courses.form.view</field>
+        <field name="model">school.courses</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_student_action" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">wb.student</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="wb_student_guardian_action" model="ir.actions.act_window">
+        <field name="name">Guardians</field>
+        <field name="res_model">wb.student.guardian</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="wb_student_course_action" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">wb.student.course</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="school_courses_action" model="ir.actions.act_window">
+        <field name="name">School Courses</field>
+        <field name="res_model">school.courses</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="wb_school_action" model="ir.actions.act_window">
+        <field name="name">Schools</field>
+        <field name="res_model">wb.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="wb_student_root_menu" name="Student Management" sequence="10"/>
+    <menuitem id="wb_student_menu" name="Students" parent="wb_student_root_menu" action="wb_student_action" sequence="10"/>
+    <menuitem id="wb_school_menu" name="Schools" parent="wb_student_root_menu" action="wb_school_action" sequence="20"/>
+    <menuitem id="wb_student_guardian_menu" name="Guardians" parent="wb_student_root_menu" action="wb_student_guardian_action" sequence="30"/>
+    <menuitem id="wb_student_course_menu" name="Courses" parent="wb_student_root_menu" action="wb_student_course_action" sequence="40"/>
+    <menuitem id="school_courses_menu" name="School Courses" parent="wb_student_root_menu" action="school_courses_action" sequence="50"/>
+</odoo>

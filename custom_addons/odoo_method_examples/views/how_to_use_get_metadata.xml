@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_odoo_method_get_metadata_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.method.get.metadata.lesson.tree</field>
+        <field name="model">odoo.method.get.metadata.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="How to use get_metadata() method in Odoo">
+                <field name="name"/>
+                <field name="student_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_get_metadata_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.method.get.metadata.lesson.form</field>
+        <field name="model">odoo.method.get.metadata.lesson</field>
+        <field name="arch" type="xml">
+            <form string="How to use get_metadata() method in Odoo">
+                <header>
+                    <button name="action_create_frontend_record" type="object" string="Create Frontend Record" class="btn-secondary"/>
+                    <button name="action_get_selected_record_metadata" type="object" string="Get Metadata" class="btn-primary"/>
+                    <button name="action_get_xml_record_metadata" type="object" string="XML Record Metadata" class="btn-primary"/>
+                    <button name="action_check_xml_id" type="object" string="Check XML ID" class="btn-secondary"/>
+                    <button name="action_creator_and_update_info" type="object" string="Creator / Update Info" class="btn-secondary"/>
+                    <button name="action_loop_through_records" type="object" string="Loop Records" class="btn-secondary"/>
+                    <button name="action_compare_get_metadata_and_fields_get" type="object" string="get_metadata vs fields_get" class="btn-secondary"/>
+                    <button name="action_key_takeaways" type="object" string="Key Takeaways" class="btn-success"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="student_id"/>
+                    </group>
+                    <group col="1" class="oe_full_width">
+                        <field name="output_html"
+                               readonly="1"
+                               nolabel="1"
+                               widget="html"
+                               colspan="4"
+                               class="w-100"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Notes for get_metadata() lesson..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odoo_method_get_metadata_lesson" model="ir.actions.act_window">
+        <field name="name">How to use get_metadata()</field>
+        <field name="res_model">odoo.method.get.metadata.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a lesson record, then test get_metadata() examples.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_how_to_use_get_metadata_lesson"
+        name="How to use get_metadata()"
+        parent="menu_odoo_method_examples_root"
+        action="action_odoo_method_get_metadata_lesson"
+        sequence="40"/>
+
+</odoo>

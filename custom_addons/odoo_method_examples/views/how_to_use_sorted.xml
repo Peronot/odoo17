@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_odoo_method_sorted_school_tree" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.school.tree</field>
+        <field name="model">odoo.method.sorted.school</field>
+        <field name="arch" type="xml">
+            <tree string="Sorted Schools">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_school_form" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.school.form</field>
+        <field name="model">odoo.method.sorted.school</field>
+        <field name="arch" type="xml">
+            <form string="Sorted School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_student_tree" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.student.tree</field>
+        <field name="model">odoo.method.sorted.student</field>
+        <field name="arch" type="xml">
+            <tree string="Sorted Students">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="school_id"/>
+                <field name="amount"/>
+                <field name="active_student"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_student_form" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.student.form</field>
+        <field name="model">odoo.method.sorted.student</field>
+        <field name="arch" type="xml">
+            <form string="Sorted Student">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="school_id"/>
+                        <field name="amount"/>
+                        <field name="active_student"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_student_search" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.student.search</field>
+        <field name="model">odoo.method.sorted.student</field>
+        <field name="arch" type="xml">
+            <search string="Sorted Students">
+                <field name="name"/>
+                <field name="school_id"/>
+                <filter name="active_students" string="Active" domain="[('active_student', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_school" string="School" context="{'group_by': 'school_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.lesson.tree</field>
+        <field name="model">odoo.method.sorted.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="How to use sorted() method in Odoo">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_sorted_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.method.sorted.lesson.form</field>
+        <field name="model">odoo.method.sorted.lesson</field>
+        <field name="arch" type="xml">
+            <form string="How to use sorted() method in Odoo">
+                <header>
+                    <button name="action_create_sample_records" type="object" string="Create Samples" class="btn-secondary"/>
+                    <button name="action_sort_by_id" type="object" string="Sort by ID" class="btn-primary"/>
+                    <button name="action_sort_by_name" type="object" string="Sort by Name" class="btn-primary"/>
+                    <button name="action_sort_by_school_ascending" type="object" string="School Asc" class="btn-secondary"/>
+                    <button name="action_sort_by_school_descending" type="object" string="School Desc" class="btn-secondary"/>
+                    <button name="action_sort_by_amount_descending" type="object" string="Amount Desc" class="btn-secondary"/>
+                    <button name="action_multiple_sorting" type="object" string="Multiple Sort" class="btn-secondary"/>
+                    <button name="action_compare_search_order_and_sorted" type="object" string="Search Order vs Sorted" class="btn-success"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group col="1" class="oe_full_width">
+                        <field name="output_html"
+                               readonly="1"
+                               nolabel="1"
+                               widget="html"
+                               colspan="4"
+                               class="w-100"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Notes for sorted() lesson..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odoo_method_sorted_lesson" model="ir.actions.act_window">
+        <field name="name">How to use sorted()</field>
+        <field name="res_model">odoo.method.sorted.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a lesson record, then test sorted() examples.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_odoo_method_sorted_student" model="ir.actions.act_window">
+        <field name="name">Sorted Students</field>
+        <field name="res_model">odoo.method.sorted.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_odoo_method_sorted_student_search"/>
+    </record>
+
+    <record id="action_odoo_method_sorted_school" model="ir.actions.act_window">
+        <field name="name">Sorted Schools</field>
+        <field name="res_model">odoo.method.sorted.school</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_odoo_method_examples_root" name="Odoo Method Examples" sequence="20"/>
+
+    <menuitem
+        id="menu_how_to_use_sorted_lesson"
+        name="How to use sorted()"
+        parent="menu_odoo_method_examples_root"
+        action="action_odoo_method_sorted_lesson"
+        sequence="10"/>
+
+</odoo>

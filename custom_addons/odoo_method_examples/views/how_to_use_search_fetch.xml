@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_odoo_method_search_fetch_lesson_tree" model="ir.ui.view">
+        <field name="name">odoo.method.search.fetch.lesson.tree</field>
+        <field name="model">odoo.method.search.fetch.lesson</field>
+        <field name="arch" type="xml">
+            <tree string="How to use search_fetch() method in Odoo">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_method_search_fetch_lesson_form" model="ir.ui.view">
+        <field name="name">odoo.method.search.fetch.lesson.form</field>
+        <field name="model">odoo.method.search.fetch.lesson</field>
+        <field name="arch" type="xml">
+            <form string="How to use search_fetch() method in Odoo">
+                <header>
+                    <button name="action_create_sample_records" type="object" string="Create Samples" class="btn-secondary"/>
+                    <button name="action_basic_search_fetch" type="object" string="Basic search_fetch" class="btn-primary"/>
+                    <button name="action_fetch_multiple_fields" type="object" string="Multiple Fields" class="btn-primary"/>
+                    <button name="action_using_domain" type="object" string="Domain" class="btn-secondary"/>
+                    <button name="action_using_limit_offset" type="object" string="Limit / Offset" class="btn-secondary"/>
+                    <button name="action_using_order" type="object" string="Order" class="btn-secondary"/>
+                    <button name="action_compare_methods" type="object" string="Compare Methods" class="btn-secondary"/>
+                    <button name="action_common_mistakes" type="object" string="Common Mistakes" class="btn-secondary"/>
+                    <button name="action_key_takeaways" type="object" string="Key Takeaways" class="btn-success"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group col="1" class="oe_full_width">
+                        <field name="output_html"
+                               readonly="1"
+                               nolabel="1"
+                               widget="html"
+                               colspan="4"
+                               class="w-100"/>
+                    </group>
+                    <group string="Lesson Note">
+                        <field name="note" placeholder="Notes for search_fetch() lesson..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odoo_method_search_fetch_lesson" model="ir.actions.act_window">
+        <field name="name">How to use search_fetch()</field>
+        <field name="res_model">odoo.method.search.fetch.lesson</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a lesson record, then test search_fetch() examples.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_how_to_use_search_fetch_lesson"
+        name="How to use search_fetch()"
+        parent="menu_odoo_method_examples_root"
+        action="action_odoo_method_search_fetch_lesson"
+        sequence="60"/>
+
+</odoo>
